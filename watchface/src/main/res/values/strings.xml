@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Orbital Shift</string>
+    <string name="crew_label">Character</string>
+    <string name="crew_aegis">Aegis</string>
+    <string name="crew_tidal">Tidal</string>
+    <string name="crew_cinder">Cinder</string>
+    <string name="crew_vesper">Vesper</string>
+</resources>

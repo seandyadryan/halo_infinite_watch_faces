@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Orbital Shift</string>
+    <style name="Theme.OrbitalShift" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#101416</item>
+        <item name="android:colorAccent">#E9B876</item>
+    </style>
+</resources>

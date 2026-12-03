@@ -1,0 +1,81 @@
+name: Build Android and publish privacy policy
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages_only:
+        description: Publish the privacy policy for a release already checked
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orbital-release-check
+  cancel-in-progress: false
+
+jobs:
+  release-check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url || steps.pages_retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        if: inputs.pages_only == false
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Build and lint both Android packages
+        if: inputs.pages_only == false
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :mobile:lintDebug :watchface:lintDebug :mobile:bundleRelease :watchface:bundleRelease :watchface:assembleDebug
+      - name: Validate watch face format and memory
+        if: inputs.pages_only == false
+        run: |
+          base=https://github.com/google/watchface/releases/download/latest
+          curl --fail --silent --show-error --location "$base/wff-validator.jar" -o /tmp/wff-validator.jar
+          curl --fail --silent --show-error --location "$base/memory-footprint.jar" -o /tmp/memory-footprint.jar
+          echo 'ce39a59ad970f89e4bc657c3234a37ae36ccd8e54d03bddba7054aad0956c495  /tmp/wff-validator.jar' | sha256sum --check
+          echo '3ec225a818d38b4e005cf7564cd77d3a867b8e29c28c3475a69c46f18de89aa4  /tmp/memory-footprint.jar' | sha256sum --check
+          java -jar /tmp/wff-validator.jar 1 watchface/src/main/res/raw/watchface.xml
+          java -jar /tmp/memory-footprint.jar --watch-face watchface/build/outputs/apk/debug/watchface-debug.apk --schema-version 1 --ambient-limit-mb 10 --active-limit-mb 100
+      - uses: actions/upload-artifact@v6
+        if: inputs.pages_only == false
+        with:
+          name: unsigned-android-bundles
+          path: |
+            mobile/build/outputs/bundle/release/mobile-release.aab
+            watchface/build/outputs/bundle/release/watchface-release.aab
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      # The artifact may take a few seconds to appear in the Pages deployment service.
+      - name: Wait for Pages artifact visibility
+        run: sleep 15
+      - name: Deploy privacy policy
+        uses: actions/deploy-pages@v4
+        id: pages
+        continue-on-error: true
+      - name: Wait before retrying Pages
+        if: steps.pages.outcome == 'failure'
+        run: sleep 45
+      - name: Retry privacy policy deployment
+        uses: actions/deploy-pages@v4
+        if: steps.pages.outcome == 'failure'
+        id: pages_retry

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="08:28:00" />
+
+  <UserConfigurations>
+    <ListConfiguration id="crew" displayName="crew_label" screenReaderText="crew_label" icon="option_aegis" defaultValue="aegis">
+      <ListOption id="aegis" displayName="crew_aegis" screenReaderText="crew_aegis" icon="option_aegis" />
+      <ListOption id="tidal" displayName="crew_tidal" screenReaderText="crew_tidal" icon="option_tidal" />
+      <ListOption id="cinder" displayName="crew_cinder" screenReaderText="crew_cinder" icon="option_cinder" />
+      <ListOption id="vesper" displayName="crew_vesper" screenReaderText="crew_vesper" icon="option_vesper" />
+    </ListConfiguration>
+  </UserConfigurations>
+
+  <Scene backgroundColor="#000000">
+    <Group name="Interactive artwork and metrics" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <ListConfiguration id="crew">
+        <ListOption id="aegis">
+          <PartImage x="0" y="0" width="450" height="450">
+            <Image resource="dial_aegis" />
+          </PartImage>
+        </ListOption>
+        <ListOption id="tidal">
+          <PartImage x="0" y="0" width="450" height="450">
+            <Image resource="dial_tidal" />
+          </PartImage>
+        </ListOption>
+        <ListOption id="cinder">
+          <PartImage x="0" y="0" width="450" height="450">
+            <Image resource="dial_cinder" />
+          </PartImage>
+        </ListOption>
+        <ListOption id="vesper">
+          <PartImage x="0" y="0" width="450" height="450">
+            <Image resource="dial_vesper" />
+          </PartImage>
+        </ListOption>
+      </ListConfiguration>
+      <!-- Each lit segment represents one eighth of the battery or daily step goal. -->
+      <PartImage x="56" y="194" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 13 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="186" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 25 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="178" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 38 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="170" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 50 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="162" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 63 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="154" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 75 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="146" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 88 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="56" y="138" width="20" height="4">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt;= 100 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="194" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 13 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="186" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 25 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="178" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 38 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="170" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 50 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="162" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 63 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="154" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 75 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="146" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 88 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartImage x="374" y="138" width="20" height="4">
+        <Transform target="alpha" value="[STEP_PERCENT] &gt;= 100 ? 255 : 0" />
+        <Image resource="gauge_lit" />
+      </PartImage>
+      <PartText name="Battery" x="104" y="381" width="80" height="24">
+        <Text align="CENTER">
+          <Font family="rajdhani_bold" size="22" color="#E9EFEC">
+            <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText name="Steps" x="186" y="381" width="78" height="24">
+        <Text align="CENTER">
+          <Font family="rajdhani_bold" size="22" color="#E9EFEC">
+            <Template>%d<Parameter expression="[STEP_COUNT]" /></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText name="Date" x="266" y="381" width="80" height="24">
+        <Text align="CENTER">
+          <Font family="rajdhani_bold" size="22" color="#E9EFEC">
+            <Template>%s<Parameter expression="[DAY_Z]" /></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="60" y="270" width="330" height="78">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Font family="rajdhani_bold" size="93" color="#E9EFEC" />
+      </TimeText>
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="65" y="180" width="320" height="82" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255" />
+        <Font family="SYNC_TO_DEVICE" size="74" weight="THIN" color="#9AA5A1" />
+      </TimeText>
+    </DigitalClock>
+
+    <PartText name="Ambient date" x="100" y="257" width="250" height="24" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="18" color="#82908A">
+          <Template>%s %s<Parameter expression="[MONTH_S]" /><Parameter expression="[DAY_Z]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+  </Scene>
+</WatchFace>
